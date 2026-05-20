@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFCB05">
+<title>Wellness Quest ⚡</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --yellow: #FFCB05;
+    --yellow-soft: #FFE066;
+    --yellow-pale: #FFF8D4;
+    --red: #EE1515;
+    --red-soft: #FF6B6B;
+    --blue: #3B4CCA;
+    --blue-light: #5C7AEA;
+    --dark: #1F1F1F;
+    --dark-soft: #3D3D3D;
+    --cream: #FFFBEC;
+    --gray: #8A8A8A;
+    --gray-light: #E8E8E8;
+    --white: #FFFFFF;
+    --green: #4CAF50;
+    --shadow-pop: 0 4px 0 var(--dark);
+    --shadow-soft: 0 8px 24px rgba(31, 31, 31, 0.08);
+  }
+
+  html, body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    height: 100%;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255, 203, 5, 0.15), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(59, 76, 202, 0.08), transparent 50%),
+      var(--cream);
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  #app {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    position: relative;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .btn {
+    background: var(--yellow);
+    color: var(--dark);
+    border: 3px solid var(--dark);
+    border-radius: 18px;
+    padding: 16px 24px;
+    font-weight: 800;
+    font-size: 17px;
+    box-shadow: var(--shadow-pop);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    font-family: 'Fredoka', sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  .btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--dark);
+  }
+
+  .btn.btn-red { background: var(--red); color: white; }
+  .btn.btn-blue { background: var(--blue); color: white; }
+  .btn.btn-white { background: white; }
+  .btn.btn-ghost { background: transparent; box-shadow: none; border-color: transparent; color: var(--dark-soft); }
+  .btn.btn-ghost:active { transform: none; }
+
+  .card {
+    background: white;
+    border: 3px solid var(--dark);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: var(--shadow-pop);
+  }
+
+  .mascot-wrap { display: flex; justify-content: center; align-items: center; position: relative; }
+  .mascot {
+    width: 180px; height: 180px;
+    filter: drop-shadow(0 6px 0 rgba(31, 31, 31, 0.15));
+    transition: transform 0.3s ease;
+  }
+  .mascot.bounce { animation: bounce 1.8s ease-in-out infinite; }
+  .mascot.sway { animation: sway 3s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+  @keyframes sway { 0%,100%{transform:rotate(-2deg);} 50%{transform:rotate(2deg);} }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: 'Fredoka',sans-serif; font-weight: 700; font-size: 22px; }
+
+  .pokeball {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(to bottom, var(--red) 50%, white 50%);
+    border: 3px solid var(--dark); position: relative; flex-shrink: 0;
+  }
+  .pokeball::after {
+    content:''; position: absolute; top:50%; left:50%; width:10px; height:10px;
+    border-radius:50%; background:white; border:3px solid var(--dark); transform:translate(-50%,-50%);
+  }
+  .pokeball::before {
+    content:''; position:absolute; top:calc(50% - 1.5px); left:-3px; right:-3px;
+    height:3px; background: var(--dark);
+  }
+
+  .icon-btn {
+    width: 44px; height: 44px; border-radius: 14px; background: white;
+    border: 3px solid var(--dark); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 0 var(--dark); transition: transform 0.1s ease, box-shadow 0.1s ease; font-size: 20px;
+  }
+  .icon-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--dark); }
+
+  .streak-pill {
+    background: var(--dark); color: var(--yellow); border-radius: 999px;
+    padding: 6px 14px 6px 10px; font-weight: 800; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 6px; font-family: 'Fredoka',sans-serif;
+  }
+
+  .rings-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+  .ring-card {
+    background: white; border: 3px solid var(--dark); border-radius: 20px;
+    padding: 14px 8px; text-align: center; box-shadow: 0 3px 0 var(--dark);
+  }
+  .ring-card .ring-label {
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    color: var(--dark-soft); letter-spacing: 0.05em; margin-bottom: 8px;
+  }
+  .ring-svg { width: 64px; height: 64px; margin: 0 auto; display: block; }
+  .ring-bg { fill: none; stroke: var(--gray-light); stroke-width: 9; }
+  .ring-fg { fill: none; stroke-width: 9; stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset 0.8s ease; }
+  .ring-card .ring-value { font-weight: 800; font-size: 15px; margin-top: 6px; font-family: 'Fredoka', sans-serif; }
+
+  .history-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+  .day-dot {
+    aspect-ratio: 1; border-radius: 12px; background: var(--gray-light);
+    border: 2px solid var(--dark); display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: var(--dark-soft); position: relative;
+  }
+  .day-dot.partial { background: var(--yellow-soft); }
+  .day-dot.complete { background: var(--yellow); }
+  .day-dot.today { box-shadow: 0 0 0 3px var(--blue); }
+  .day-dot .day-label {
+    position: absolute; bottom: -18px; left: 0; right: 0;
+    font-size: 10px; font-weight: 700; color: var(--gray);
+  }
+
+  .slider-row { display: flex; align-items: center; gap: 12px; margin: 12px 0 4px; }
+  .slider-row label { font-weight: 800; flex: 1; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .slider-value {
+    font-family: 'Fredoka',sans-serif; font-weight: 700;
+    background: var(--dark); color: var(--yellow);
+    padding: 4px 12px; border-radius: 999px; font-size: 14px; min-width: 70px; text-align: center;
+  }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 14px;
+    background: var(--gray-light); border: 3px solid var(--dark);
+    border-radius: 999px; outline: none; margin-top: 4px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--yellow); border: 3px solid var(--dark); cursor: pointer; box-shadow: 0 2px 0 var(--dark);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--yellow);
+    border: 3px solid var(--dark); cursor: pointer;
+  }
+
+  .meal-counter { display: flex; gap: 8px; margin-top: 6px; }
+  .meal-btn {
+    flex: 1; aspect-ratio: 1; border-radius: 16px; background: white;
+    border: 3px solid var(--dark); font-weight: 800; font-size: 20px;
+    font-family: 'Fredoka', sans-serif; transition: all 0.15s ease;
+  }
+  .meal-btn.active { background: var(--yellow); transform: translateY(-2px); box-shadow: 0 3px 0 var(--dark); }
+
+  .mood-row { display: flex; gap: 8px; justify-content: space-between; margin-top: 6px; }
+  .mood-btn {
+    flex: 1; aspect-ratio: 1; border-radius: 14px; border: 3px solid transparent;
+    font-size: 26px; background: var(--yellow-pale); transition: all 0.15s ease;
+  }
+  .mood-btn.active { border-color: var(--dark); background: var(--yellow); transform: scale(1.05); }
+
+  input[type="text"], textarea {
+    width: 100%; padding: 14px 16px; border: 3px solid var(--dark); border-radius: 16px;
+    font-family: inherit; font-size: 16px; font-weight: 600;
+    background: white; color: var(--dark); resize: none;
+  }
+  input[type="text"]:focus, textarea:focus { outline: none; box-shadow: 0 3px 0 var(--dark); }
+
+  .cheer-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .cheer-pick {
+    background: var(--yellow-pale); border: 3px solid var(--dark); border-radius: 16px;
+    padding: 14px 10px; font-weight: 800; font-size: 14px; text-align: center;
+    transition: all 0.15s ease; line-height: 1.3;
+  }
+  .cheer-pick:active { transform: translateY(2px); background: var(--yellow); }
+
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: var(--dark); color: white; padding: 14px 20px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; z-index: 100; animation: toastIn 0.4s ease;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 8px;
+  }
+  @keyframes toastIn { from{transform:translate(-50%,40px); opacity:0;} to{transform:translate(-50%,0); opacity:1;} }
+
+  .burst { position: fixed; pointer-events: none; z-index: 200; inset: 0; overflow: hidden; }
+  .burst span { position: absolute; font-size: 26px; animation: burstFly 1.2s ease-out forwards; }
+  @keyframes burstFly {
+    0% { transform: translate(0,0) rotate(0deg) scale(0.3); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(1); opacity: 0; }
+  }
+
+  .page { animation: pageIn 0.35s ease; }
+  @keyframes pageIn { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+  .welcome-hero { text-align: center; padding: 24px 16px 20px; }
+  .welcome-hero h1 { font-size: 32px; margin: 20px 0 8px; line-height: 1.05; }
+  .welcome-hero p { font-size: 15px; color: var(--dark-soft); font-weight: 600; margin-bottom: 24px; }
+
+  .role-card {
+    background: white; border: 3px solid var(--dark); border-radius: 22px;
+    padding: 18px; box-shadow: var(--shadow-pop); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 14px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    text-align: left; width: 100%;
+  }
+  .role-card:active { transform: translateY(4px); box-shadow: 0 0 0 var(--dark); }
+
+  .role-icon {
+    width: 56px; height: 56px; border-radius: 50%; background: var(--yellow);
+    border: 3px solid var(--dark); display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex-shrink: 0;
+  }
+  .role-card h3 { font-size: 18px; font-family: 'Fredoka', sans-serif; }
+  .role-card p { font-size: 13px; color: var(--dark-soft); margin-top: 2px; font-weight: 600; }
+
+  .section-label {
+    font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--dark-soft);
+    margin: 22px 4px 10px; display: flex; align-items: center; gap: 8px;
+  }
+
+  .cheer-feed { display: flex; flex-direction: column; gap: 10px; }
+  .cheer-item {
+    background: var(--yellow-pale); border: 2px dashed var(--dark); border-radius: 14px;
+    padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 700;
+  }
+  .cheer-item .bolt { font-size: 22px; flex-shrink: 0; }
+  .cheer-item .from { color: var(--blue); font-weight: 800; }
+  .cheer-item small { display: block; font-weight: 600; color: var(--gray); font-size: 11px; margin-top: 2px; }
+
+  .small-text { font-size: 13px; color: var(--dark-soft); text-align: center; font-weight: 600; line-height: 1.4; }
+
+  .loader { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 70vh; gap: 20px; }
+  .loader-text { font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--dark-soft); }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-card {
+    background: white; border: 3px solid var(--dark); border-radius: 18px;
+    padding: 14px; box-shadow: 0 3px 0 var(--dark);
+  }
+  .stat-card .stat-num { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 26px; line-height: 1; }
+  .stat-card .stat-label { font-size: 12px; font-weight: 700; color: var(--dark-soft); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+
+  .hero-card {
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.4), transparent 60%),
+      linear-gradient(135deg, var(--yellow), var(--yellow-soft));
+    border: 3px solid var(--dark); border-radius: 28px; padding: 20px 18px 16px;
+    box-shadow: var(--shadow-pop); position: relative; overflow: hidden;
+  }
+  .hero-card::before {
+    content: ''; position: absolute; top: -30px; right: -30px;
+    width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.2);
+  }
+  .hero-name { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 2px; position: relative; }
+  .hero-sub { font-size: 13px; font-weight: 700; color: var(--dark-soft); position: relative; }
+
+  .goal-input {
+    display: flex; align-items: center; gap: 12px; background: var(--yellow-pale);
+    border: 3px solid var(--dark); border-radius: 18px; padding: 14px 16px; margin-bottom: 10px;
+  }
+  .goal-input .goal-emoji { font-size: 28px; flex-shrink: 0; }
+  .goal-input .goal-info { flex: 1; }
+  .goal-input .goal-info h4 { font-family: 'Fredoka', sans-serif; font-size: 16px; }
+  .goal-input .goal-info small { font-size: 12px; color: var(--dark-soft); font-weight: 600; }
+  .goal-input .goal-num {
+    background: var(--dark); color: var(--yellow); border-radius: 12px;
+    padding: 8px 12px; font-family: 'Fredoka', sans-serif; font-weight: 700;
+    font-size: 17px; min-width: 60px; text-align: center;
+  }
+
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .step-btn {
+    width: 36px; height: 36px; border-radius: 12px; background: white;
+    border: 3px solid var(--dark); font-weight: 800; font-size: 18px;
+    font-family: 'Fredoka', sans-serif; box-shadow: 0 2px 0 var(--dark);
+  }
+  .step-btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--dark); }
+
+  .back-btn {
+    background: none; color: var(--dark-soft); font-weight: 700; font-size: 15px;
+    padding: 8px 0; margin-bottom: 8px; display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  .config-warning {
+    background: #FEE2E2; border: 3px solid #DC2626; color: #7F1D1D;
+    border-radius: 18px; padding: 16px; margin: 20px 0; font-weight: 700; font-size: 14px;
+  }
+  .config-warning code {
+    background: white; padding: 2px 6px; border-radius: 6px; font-size: 13px;
+  }
+
+  .live-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green); margin-right: 4px; animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="loader">
+    <svg class="mascot bounce" viewBox="0 0 200 200" width="160" height="160">
+      <circle cx="100" cy="100" r="60" fill="#FFCB05" stroke="#1F1F1F" stroke-width="4"/>
+    </svg>
+    <div class="loader-text">Loading your quest...</div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+// ============================================================
+// 🔧 PASTE YOUR FIREBASE CONFIG HERE
+// Get it from: https://console.firebase.google.com → Project Settings → "</>" (web app)
+// ============================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyB1lFEN8nJldMHHZnaPkxymDmZoBB8_idw",
+  authDomain: "mom-s-fitness-app.firebaseapp.com",
+  databaseURL: "https://mom-s-fitness-app-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "mom-s-fitness-app",
+  storageBucket: "mom-s-fitness-app.firebasestorage.app",
+  messagingSenderId: "277785167207",
+  appId: "1:277785167207:web:f3f0ddea50b59ef4a7dbc2",
+  measurementId: "G-6YHV82529W"
+};
+// ============================================================
+
+let db, trackerRef;
+let firebaseReady = false;
+try {
+  if (!firebaseConfig.apiKey.startsWith('PASTE_')) {
+    const fbApp = initializeApp(firebaseConfig);
+    db = getDatabase(fbApp);
+    trackerRef = ref(db, 'tracker');
+    firebaseReady = true;
+  }
+} catch (e) { console.error('Firebase init failed:', e); }
+
+const state = {
+  profile: null,
+  data: null,
+  screen: 'loading',
+  draft: {},
+};
+
+const DEFAULT_GOALS = { sleep: 8, exercise: 30, meals: 3 };
+
+// --- Storage layer (Firebase + localStorage) ---
+function loadProfile() {
+  try {
+    const p = localStorage.getItem('wq-profile');
+    if (p) state.profile = JSON.parse(p);
+  } catch(e) {}
+}
+function saveProfile(p) {
+  state.profile = p;
+  try { localStorage.setItem('wq-profile', JSON.stringify(p)); } catch(e){}
+}
+function clearProfile() {
+  state.profile = null;
+  try { localStorage.removeItem('wq-profile'); } catch(e){}
+}
+
+async function loadData() {
+  if (!firebaseReady) return;
+  try {
+    const snap = await get(trackerRef);
+    state.data = snap.exists() ? snap.val() : null;
+    // Firebase may strip empty objects; ensure shape
+    if (state.data && !state.data.entries) state.data.entries = {};
+    if (state.data && !state.data.cheers) state.data.cheers = [];
+  } catch(e) { console.error(e); }
+}
+
+async function saveData() {
+  if (!firebaseReady) { showToast('Firebase not configured', '⚠️'); return; }
+  try { await set(trackerRef, state.data); }
+  catch(e) { console.error(e); showToast('Save failed — check connection', '⚠️'); }
+}
+
+function listenToData() {
+  if (!firebaseReady) return;
+  onValue(trackerRef, (snap) => {
+    const newData = snap.exists() ? snap.val() : null;
+    if (newData && !newData.entries) newData.entries = {};
+    if (newData && !newData.cheers) newData.cheers = [];
+    state.data = newData;
+    // Only re-render if on main screen (don't disrupt forms)
+    if (state.screen === 'main' || state.screen === 'waiting-for-setup') {
+      // If we were waiting and now data exists, move to main
+      if (state.screen === 'waiting-for-setup' && state.data && state.data.setup) {
+        state.screen = 'main';
+      }
+      render();
+    }
+  });
+}
+
+// --- Helpers ---
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function dateKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function todayEntry() {
+  if (!state.data || !state.data.entries) return null;
+  return state.data.entries[todayKey()] || null;
+}
+function dayCompleteness(entry, goals) {
+  if (!entry) return 0;
+  const s = Math.min(1, (entry.sleep||0) / goals.sleep);
+  const e = Math.min(1, (entry.exercise||0) / goals.exercise);
+  const m = Math.min(1, (entry.meals||0) / goals.meals);
+  return (s + e + m) / 3;
+}
+function isDayComplete(entry, goals) { return dayCompleteness(entry, goals) >= 0.95; }
+
+function calculateStreak() {
+  if (!state.data || !state.data.entries) return 0;
+  const goals = state.data.setup.goals;
+  let streak = 0;
+  const today = new Date();
+  const todayE = state.data.entries[todayKey()];
+  const startToday = todayE && isDayComplete(todayE, goals);
+  const d = new Date(today);
+  if (!startToday) d.setDate(d.getDate() - 1);
+  for (let i = 0; i < 365; i++) {
+    const k = dateKey(d);
+    const e = state.data.entries[k];
+    if (!e || !isDayComplete(e, goals)) break;
+    streak++;
+    d.setDate(d.getDate() - 1);
+  }
+  return streak;
+}
+
+function logStreak() {
+  if (!state.data || !state.data.entries) return 0;
+  return Object.keys(state.data.entries).length;
+}
+
+function last7Days() {
+  if (!state.data || !state.data.entries) return [];
+  const goals = state.data.setup.goals;
+  const days = [];
+  const today = new Date();
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const key = dateKey(d);
+    const entry = state.data.entries[key];
+    const completeness = entry ? dayCompleteness(entry, goals) : 0;
+    days.push({
+      key, date: d,
+      label: ['S','M','T','W','T','F','S'][d.getDay()],
+      day: d.getDate(), isToday: i === 0, entry, completeness,
+    });
+  }
+  return days;
+}
+
+function getMood() {
+  if (!state.data) return 'happy';
+  const entry = todayEntry();
+  const goals = state.data.setup.goals;
+  if (!entry) {
+    const hour = new Date().getHours();
+    return hour < 8 ? 'sleeping' : 'waiting';
+  }
+  const c = dayCompleteness(entry, goals);
+  if (c >= 0.95) return calculateStreak() >= 3 ? 'excited' : 'happy';
+  if (c >= 0.5) return 'content';
+  if (c >= 0.2) return 'meh';
+  return 'sad';
+}
+
+function unreadCheers() {
+  if (!state.data || !state.data.cheers) return [];
+  return state.data.cheers.filter(c => !c.read);
+}
+
+// --- Mascot SVG ---
+function mascotSVG(mood='happy', size=180) {
+  let eyes = `
+    <circle cx="78" cy="86" r="7" fill="#1F1F1F"/>
+    <circle cx="122" cy="86" r="7" fill="#1F1F1F"/>
+    <circle cx="81" cy="83" r="2.5" fill="white"/>
+    <circle cx="125" cy="83" r="2.5" fill="white"/>`;
+  let mouth = `<path d="M 88 102 Q 100 112 112 102" fill="#1F1F1F" stroke="none"/>
+               <path d="M 92 105 Q 100 110 108 105" fill="#EE5577"/>`;
+  let extras = '';
+  if (mood === 'excited') {
+    eyes = `
+      <path d="M 71 80 Q 78 70 85 80" stroke="#1F1F1F" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M 115 80 Q 122 70 129 80" stroke="#1F1F1F" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    mouth = `
+      <ellipse cx="100" cy="106" rx="10" ry="9" fill="#1F1F1F"/>
+      <ellipse cx="100" cy="110" rx="6" ry="4" fill="#EE5577"/>`;
+    extras = `
+      <text x="40" y="50" font-size="20" fill="#FFCB05" stroke="#1F1F1F" stroke-width="1.5">✦</text>
+      <text x="155" y="55" font-size="16" fill="#FFCB05" stroke="#1F1F1F" stroke-width="1.5">✦</text>
+      <text x="30" y="120" font-size="14" fill="#FFCB05" stroke="#1F1F1F" stroke-width="1.5">✦</text>`;
+  } else if (mood === 'content') {
+    mouth = `<path d="M 90 103 Q 100 110 110 103" stroke="#1F1F1F" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  } else if (mood === 'meh') {
+    mouth = `<path d="M 90 106 L 110 106" stroke="#1F1F1F" stroke-width="4" stroke-linecap="round"/>`;
+  } else if (mood === 'sad') {
+    eyes = `
+      <ellipse cx="78" cy="86" rx="6" ry="7" fill="#1F1F1F"/>
+      <ellipse cx="122" cy="86" rx="6" ry="7" fill="#1F1F1F"/>
+      <circle cx="80" cy="84" r="2" fill="white"/>
+      <circle cx="124" cy="84" r="2" fill="white"/>`;
+    mouth = `<path d="M 90 108 Q 100 100 110 108" stroke="#1F1F1F" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  } else if (mood === 'sleeping') {
+    eyes = `
+      <path d="M 71 86 Q 78 90 85 86" stroke="#1F1F1F" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M 115 86 Q 122 90 129 86" stroke="#1F1F1F" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    mouth = `<path d="M 92 106 Q 100 110 108 106" stroke="#1F1F1F" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    extras = `
+      <text x="145" y="60" font-family="Fredoka" font-size="22" font-weight="700" fill="#1F1F1F">z</text>
+      <text x="160" y="40" font-family="Fredoka" font-size="16" font-weight="700" fill="#3D3D3D">z</text>`;
+  } else if (mood === 'waiting') {
+    eyes = `
+      <circle cx="78" cy="84" r="7" fill="#1F1F1F"/>
+      <circle cx="122" cy="84" r="7" fill="#1F1F1F"/>
+      <circle cx="80" cy="80" r="3" fill="white"/>
+      <circle cx="124" cy="80" r="3" fill="white"/>`;
+    mouth = `<path d="M 93 106 Q 100 108 107 106" stroke="#1F1F1F" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  }
+  return `
+    <svg class="mascot ${mood === 'sleeping' ? 'sway' : 'bounce'}" viewBox="0 0 200 200" width="${size}" height="${size}">
+      <path d="M 155 130 L 175 115 L 170 135 L 190 130 L 178 150" fill="#FFCB05" stroke="#1F1F1F" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 58 60 L 48 12 L 88 52 Z" fill="#FFCB05" stroke="#1F1F1F" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M 48 12 L 60 32 L 56 8 Z" fill="#1F1F1F"/>
+      <path d="M 142 60 L 152 12 L 112 52 Z" fill="#FFCB05" stroke="#1F1F1F" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M 152 12 L 140 32 L 144 8 Z" fill="#1F1F1F"/>
+      <ellipse cx="100" cy="135" rx="58" ry="48" fill="#FFCB05" stroke="#1F1F1F" stroke-width="3.5"/>
+      <ellipse cx="100" cy="150" rx="38" ry="25" fill="#FFE066"/>
+      <circle cx="100" cy="90" r="48" fill="#FFCB05" stroke="#1F1F1F" stroke-width="3.5"/>
+      <circle cx="65" cy="98" r="10" fill="#EE1515" opacity="0.92"/>
+      <circle cx="135" cy="98" r="10" fill="#EE1515" opacity="0.92"/>
+      <circle cx="62" cy="95" r="2.5" fill="#FF8080" opacity="0.6"/>
+      <circle cx="138" cy="95" r="2.5" fill="#FF8080" opacity="0.6"/>
+      <ellipse cx="48" cy="135" rx="12" ry="16" fill="#FFCB05" stroke="#1F1F1F" stroke-width="3" transform="rotate(-15 48 135)"/>
+      <ellipse cx="152" cy="135" rx="12" ry="16" fill="#FFCB05" stroke="#1F1F1F" stroke-width="3" transform="rotate(15 152 135)"/>
+      <ellipse cx="80" cy="178" rx="14" ry="8" fill="#FFCB05" stroke="#1F1F1F" stroke-width="3"/>
+      <ellipse cx="120" cy="178" rx="14" ry="8" fill="#FFCB05" stroke="#1F1F1F" stroke-width="3"/>
+      ${eyes}
+      ${mouth}
+      ${extras}
+    </svg>
+  `;
+}
+
+function showToast(msg, emoji='⚡') {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span>${emoji}</span><span>${msg}</span>`;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2400);
+}
+
+function sparkleBurst() {
+  const burst = document.createElement('div');
+  burst.className = 'burst';
+  const symbols = ['⚡','✨','⭐','⚡','✨'];
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('span');
+    s.textContent = symbols[i % symbols.length];
+    const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.3;
+    const dist = 120 + Math.random() * 100;
+    s.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+    s.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+    s.style.setProperty('--r', `${Math.random() * 720 - 360}deg`);
+    s.style.left = '50%'; s.style.top = '40%';
+    burst.appendChild(s);
+  }
+  document.body.appendChild(burst);
+  setTimeout(() => burst.remove(), 1400);
+}
+
+function render() {
+  const app = document.getElementById('app');
+  if (!firebaseReady) { app.innerHTML = renderConfigWarning(); attachHandlers(); return; }
+  if (state.screen === 'role-select') app.innerHTML = renderRoleSelect();
+  else if (state.screen === 'name-input') app.innerHTML = renderNameInput();
+  else if (state.screen === 'setup') app.innerHTML = renderSetup();
+  else if (state.screen === 'waiting-for-setup') app.innerHTML = renderWaitingForSetup();
+  else if (state.screen === 'main') app.innerHTML = renderMain();
+  else if (state.screen === 'log') app.innerHTML = renderLog();
+  else if (state.screen === 'cheer') app.innerHTML = renderCheer();
+  else if (state.screen === 'settings') app.innerHTML = renderSettings();
+  attachHandlers();
+}
+
+function renderConfigWarning() {
+  return `
+    <div class="page" style="padding: 20px;">
+      <div style="text-align: center; padding-top: 20px;">
+        ${mascotSVG('sleeping', 140)}
+      </div>
+      <h1 style="text-align: center; margin-top: 12px;">Setup needed</h1>
+      <div class="config-warning">
+        <strong>Almost there!</strong><br>
+        Open <code>index.html</code> and paste your Firebase config where it says
+        <code>PASTE_YOUR_API_KEY_HERE</code>.<br><br>
+        Don't have a Firebase project yet? See <code>README.md</code> for a 5-minute setup guide.
+      </div>
+    </div>
+  `;
+}
+
+function renderRoleSelect() {
+  return `
+    <div class="page">
+      <div class="welcome-hero">
+        ${mascotSVG('happy', 160)}
+        <h1>Welcome, Trainer!</h1>
+        <p>Your family's wellness adventure starts here ⚡</p>
+      </div>
+      <div class="section-label">Who are you?</div>
+      <button class="role-card" data-action="select-role" data-role="primary">
+        <div class="role-icon">💛</div>
+        <div>
+          <h3>I'm setting my own goals</h3>
+          <p>Track your sleep, exercise & meals</p>
+        </div>
+      </button>
+      <button class="role-card" data-action="select-role" data-role="partner">
+        <div class="role-icon" style="background: var(--blue); color: white;">⚡</div>
+        <div>
+          <h3>I'm an accountability buddy</h3>
+          <p>Cheer on your trainer's progress</p>
+        </div>
+      </button>
+      <p class="small-text" style="margin-top: 18px;">
+        Tip: share this app URL with your family so everyone can join the quest!
+      </p>
+    </div>
+  `;
+}
+
+function renderNameInput() {
+  const isPrimary = state.draft.role === 'primary';
+  return `
+    <div class="page">
+      <button class="back-btn" data-action="back-to-role">← back</button>
+      <div class="welcome-hero">
+        ${mascotSVG(isPrimary ? 'happy' : 'content', 130)}
+        <h1>What's your name?</h1>
+        <p>${isPrimary ? "We'll cheer for you by name" : "So your trainer knows who's rooting for them"}</p>
+      </div>
+      <input type="text" id="name-input" placeholder="${isPrimary ? 'e.g. Mia' : 'e.g. Jaden'}" maxlength="20" autofocus />
+      <div style="height: 18px;"></div>
+      <button class="btn" data-action="save-name">Let's go ⚡</button>
+    </div>
+  `;
+}
+
+function renderSetup() {
+  const g = state.draft.goals || { ...DEFAULT_GOALS };
+  state.draft.goals = g;
+  return `
+    <div class="page">
+      <div class="topbar">
+        <div class="logo">
+          <div class="pokeball"></div>
+          <span>Set your quest</span>
+        </div>
+      </div>
+      <div style="text-align:center; padding: 8px 0 16px;">
+        ${mascotSVG('happy', 130)}
+        <h2 style="margin-top: 8px; font-size: 22px;">Pick your daily goals</h2>
+        <p class="small-text" style="margin-top: 4px;">You can change these anytime ✏️</p>
+      </div>
+      <div class="goal-input">
+        <div class="goal-emoji">😴</div>
+        <div class="goal-info"><h4>Sleep</h4><small>Hours per night</small></div>
+        <div class="stepper">
+          <button class="step-btn" data-action="goal-step" data-goal="sleep" data-dir="-1">−</button>
+          <div class="goal-num">${g.sleep}h</div>
+          <button class="step-btn" data-action="goal-step" data-goal="sleep" data-dir="1">+</button>
+        </div>
+      </div>
+      <div class="goal-input">
+        <div class="goal-emoji">🏃‍♀️</div>
+        <div class="goal-info"><h4>Exercise</h4><small>Minutes per day</small></div>
+        <div class="stepper">
+          <button class="step-btn" data-action="goal-step" data-goal="exercise" data-dir="-1">−</button>
+          <div class="goal-num">${g.exercise}m</div>
+          <button class="step-btn" data-action="goal-step" data-goal="exercise" data-dir="1">+</button>
+        </div>
+      </div>
+      <div class="goal-input">
+        <div class="goal-emoji">🥗</div>
+        <div class="goal-info"><h4>Healthy meals</h4><small>Per day</small></div>
+        <div class="stepper">
+          <button class="step-btn" data-action="goal-step" data-goal="meals" data-dir="-1">−</button>
+          <div class="goal-num">${g.meals}</div>
+          <button class="step-btn" data-action="goal-step" data-goal="meals" data-dir="1">+</button>
+        </div>
+      </div>
+      <div style="height: 18px;"></div>
+      <button class="btn btn-red" data-action="finish-setup">Start the quest! ⚡</button>
+    </div>
+  `;
+}
+
+function renderWaitingForSetup() {
+  return `
+    <div class="page">
+      <div class="welcome-hero">
+        ${mascotSVG('sleeping', 160)}
+        <h1>No quest yet</h1>
+        <p>Your trainer hasn't set up their goals. Ask them to open this app and pick "I'm setting my own goals".</p>
+        <div style="height: 18px;"></div>
+        <p class="small-text"><span class="live-dot"></span>Watching for updates...</p>
+        <div style="height: 12px;"></div>
+        <button class="btn btn-ghost" data-action="reset-profile">Change my role</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderMain() {
+  const isPrimary = state.profile.role === 'primary';
+  const setup = state.data.setup;
+  const goals = setup.goals;
+  const entry = todayEntry();
+  const streak = calculateStreak();
+  const mood = getMood();
+  const days = last7Days();
+  const cheers = (state.data.cheers || []).slice().reverse();
+  const unread = isPrimary ? unreadCheers() : [];
+  const sleep = entry ? entry.sleep : 0;
+  const exercise = entry ? entry.exercise : 0;
+  const meals = entry ? entry.meals : 0;
+
+  return `
+    <div class="page">
+      <div class="topbar">
+        <div class="logo">
+          <div class="pokeball"></div>
+          <span>${setup.questName || 'Wellness Quest'}</span>
+        </div>
+        <button class="icon-btn" data-action="settings">⚙️</button>
+      </div>
+      <div class="hero-card">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div class="hero-name">${isPrimary ? `Hey ${state.profile.name}!` : `${setup.primaryName}'s Day`}</div>
+            <div class="hero-sub">${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</div>
+            <div style="margin-top: 10px;">
+              <span class="streak-pill">⚡ ${streak} day streak</span>
+            </div>
+          </div>
+          <div style="position: relative;">
+            ${mascotSVG(mood, 120)}
+          </div>
+        </div>
+      </div>
+      <div class="rings-row">
+        ${ringCard('😴', 'Sleep', sleep, goals.sleep, 'h', '#3B4CCA')}
+        ${ringCard('🏃', 'Move', exercise, goals.exercise, 'm', '#EE1515')}
+        ${ringCard('🥗', 'Meals', meals, goals.meals, '', '#4CAF50')}
+      </div>
+      ${isPrimary ? `
+        <button class="btn btn-red" data-action="open-log">
+          ${entry ? '✏️ Update today' : '⚡ Log today'}
+        </button>
+      ` : `
+        <button class="btn btn-blue" data-action="open-cheer">
+          ⚡ Send a cheer to ${setup.primaryName}
+        </button>
+      `}
+      <div class="section-label">Last 7 days <span style="margin-left:auto; font-size:11px; color:var(--green);"><span class="live-dot"></span>live</span></div>
+      <div class="card" style="padding: 18px 16px 28px;">
+        <div class="history-row">
+          ${days.map(d => `
+            <div class="day-dot ${d.completeness >= 0.95 ? 'complete' : d.completeness > 0 ? 'partial' : ''} ${d.isToday ? 'today' : ''}" title="${d.key}">
+              ${d.day}
+              <span class="day-label">${d.label}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      ${isPrimary && unread.length > 0 ? `
+        <div class="section-label">⚡ New cheers (${unread.length})</div>
+        <div class="cheer-feed">
+          ${unread.slice(0, 5).map(c => `
+            <div class="cheer-item">
+              <div class="bolt">⚡</div>
+              <div>
+                ${c.message}
+                <small>from <span class="from">${c.from}</span> · ${timeAgo(c.at)}</small>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div style="height: 10px;"></div>
+        <button class="btn btn-ghost" data-action="mark-cheers-read">Mark all as read</button>
+      ` : ''}
+      ${!isPrimary && cheers.length > 0 ? `
+        <div class="section-label">Recent cheers sent</div>
+        <div class="cheer-feed">
+          ${cheers.slice(0, 4).map(c => `
+            <div class="cheer-item">
+              <div class="bolt">⚡</div>
+              <div>
+                ${c.message}
+                <small>from <span class="from">${c.from}</span> · ${timeAgo(c.at)}</small>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      ${isPrimary ? `
+        <div class="section-label">Quest stats</div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-num">${streak} 🔥</div>
+            <div class="stat-label">Current streak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">${logStreak()}</div>
+            <div class="stat-label">Days logged</div>
+          </div>
+        </div>
+      ` : ''}
+      <div style="height: 30px;"></div>
+    </div>
+  `;
+}
+
+function ringCard(emoji, label, value, target, unit, color) {
+  const pct = Math.min(1, value / target);
+  const r = 26;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - pct);
+  const display = unit === 'h' ? value.toFixed(value % 1 === 0 ? 0 : 1) : Math.round(value);
+  return `
+    <div class="ring-card">
+      <div class="ring-label">${label}</div>
+      <svg class="ring-svg" viewBox="0 0 64 64">
+        <circle class="ring-bg" cx="32" cy="32" r="${r}"/>
+        <circle class="ring-fg" cx="32" cy="32" r="${r}" stroke="${color}" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
+        <text x="32" y="38" text-anchor="middle" font-size="20">${emoji}</text>
+      </svg>
+      <div class="ring-value">${display}${unit}<span style="color: var(--gray); font-size: 12px;">/${target}${unit}</span></div>
+    </div>
+  `;
+}
+
+function timeAgo(iso) {
+  const d = new Date(iso);
+  const diff = Date.now() - d.getTime();
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.floor(hrs / 24);
+  if (days < 7) return `${days}d ago`;
+  return d.toLocaleDateString();
+}
+
+function renderLog() {
+  const existing = todayEntry();
+  const d = state.draft.entry || {
+    sleep: existing ? existing.sleep : state.data.setup.goals.sleep,
+    exercise: existing ? existing.exercise : 0,
+    meals: existing ? existing.meals : 0,
+    mood: existing ? existing.mood : 'happy',
+    note: existing ? existing.note : '',
+  };
+  state.draft.entry = d;
+  const goals = state.data.setup.goals;
+  return `
+    <div class="page">
+      <button class="back-btn" data-action="back-to-main">← back</button>
+      <h1 style="font-size: 26px; margin-bottom: 4px;">How was today?</h1>
+      <p class="small-text" style="text-align: left; margin-bottom: 18px;">Slide to log what you did 💛</p>
+      <div class="card">
+        <div class="slider-row">
+          <label>😴 Sleep</label>
+          <div class="slider-value" id="val-sleep">${d.sleep}h</div>
+        </div>
+        <input type="range" min="0" max="12" step="0.5" value="${d.sleep}" id="r-sleep">
+        <div class="small-text" style="text-align: left; margin-top: 4px;">Goal: ${goals.sleep}h</div>
+      </div>
+      <div style="height: 12px;"></div>
+      <div class="card">
+        <div class="slider-row">
+          <label>🏃 Exercise</label>
+          <div class="slider-value" id="val-ex">${d.exercise}m</div>
+        </div>
+        <input type="range" min="0" max="120" step="5" value="${d.exercise}" id="r-ex">
+        <div class="small-text" style="text-align: left; margin-top: 4px;">Goal: ${goals.exercise} minutes</div>
+      </div>
+      <div style="height: 12px;"></div>
+      <div class="card">
+        <div class="slider-row">
+          <label>🥗 Healthy meals</label>
+          <div class="slider-value" id="val-meals">${d.meals}</div>
+        </div>
+        <div class="meal-counter" id="meal-counter">
+          ${[0,1,2,3,4].map(n => `
+            <button class="meal-btn ${d.meals === n ? 'active' : ''}" data-action="set-meals" data-n="${n}">${n}${n === 4 ? '+' : ''}</button>
+          `).join('')}
+        </div>
+        <div class="small-text" style="text-align: left; margin-top: 8px;">Goal: ${goals.meals}</div>
+      </div>
+      <div style="height: 12px;"></div>
+      <div class="card">
+        <div class="slider-row"><label>How do you feel?</label></div>
+        <div class="mood-row" id="mood-row">
+          ${[['amazing','🤩'],['happy','😊'],['ok','😐'],['tired','😴'],['rough','😣']].map(([k,e]) =>
+            `<button class="mood-btn ${d.mood === k ? 'active' : ''}" data-action="set-mood" data-mood="${k}">${e}</button>`
+          ).join('')}
+        </div>
+      </div>
+      <div style="height: 12px;"></div>
+      <div class="card">
+        <div class="slider-row"><label>Note (optional)</label></div>
+        <textarea id="note" rows="2" placeholder="Anything to remember about today?" maxlength="200">${d.note || ''}</textarea>
+      </div>
+      <div style="height: 20px;"></div>
+      <button class="btn btn-red" data-action="save-log">💛 Save today</button>
+      <div style="height: 8px;"></div>
+      ${existing ? `<button class="btn btn-ghost" data-action="back-to-main">Cancel</button>` : ''}
+    </div>
+  `;
+}
+
+function renderCheer() {
+  const setup = state.data.setup;
+  const presets = [
+    { emoji: '⚡', text: `Crushing it, ${setup.primaryName}!` },
+    { emoji: '💪', text: 'So proud of you!' },
+    { emoji: '🌟', text: 'You inspire me!' },
+    { emoji: '❤️', text: 'I believe in you!' },
+    { emoji: '🔥', text: 'On fire today!' },
+    { emoji: '👏', text: 'Keep going, you got this!' },
+  ];
+  return `
+    <div class="page">
+      <button class="back-btn" data-action="back-to-main">← back</button>
+      <div style="text-align:center; padding: 8px 0 8px;">${mascotSVG('excited', 130)}</div>
+      <h1 style="font-size: 24px; margin-bottom: 4px; text-align: center;">Send a cheer ⚡</h1>
+      <p class="small-text" style="margin-bottom: 14px;">A little zap of encouragement</p>
+      <div class="cheer-options">
+        ${presets.map(p => `
+          <button class="cheer-pick" data-action="send-cheer" data-msg="${p.emoji} ${p.text}">
+            <div style="font-size: 26px; margin-bottom: 4px;">${p.emoji}</div>${p.text}
+          </button>
+        `).join('')}
+      </div>
+      <div class="section-label">Or write your own</div>
+      <textarea id="custom-cheer" rows="2" placeholder="Type your own cheer..." maxlength="120"></textarea>
+      <div style="height: 12px;"></div>
+      <button class="btn" data-action="send-custom-cheer">Send custom cheer ⚡</button>
+    </div>
+  `;
+}
+
+function renderSettings() {
+  const isPrimary = state.profile.role === 'primary';
+  const setup = state.data.setup;
+  return `
+    <div class="page">
+      <button class="back-btn" data-action="back-to-main">← back</button>
+      <h1 style="font-size: 26px; margin-bottom: 16px;">Settings</h1>
+      <div class="card">
+        <div style="font-weight: 800; margin-bottom: 4px;">You</div>
+        <div style="font-family: 'Fredoka', sans-serif; font-size: 20px;">${state.profile.name}</div>
+        <div class="small-text" style="text-align: left; margin-top: 2px;">${isPrimary ? 'Trainer (sets goals)' : 'Accountability buddy'}</div>
+        <div style="height: 12px;"></div>
+        <button class="btn btn-ghost" data-action="reset-profile">Switch role / name</button>
+      </div>
+      ${isPrimary ? `
+        <div style="height: 14px;"></div>
+        <div class="section-label">Your quest</div>
+        <div class="goal-input">
+          <div class="goal-emoji">😴</div>
+          <div class="goal-info"><h4>Sleep</h4><small>hours/night</small></div>
+          <div class="stepper">
+            <button class="step-btn" data-action="goal-step-live" data-goal="sleep" data-dir="-1">−</button>
+            <div class="goal-num">${setup.goals.sleep}h</div>
+            <button class="step-btn" data-action="goal-step-live" data-goal="sleep" data-dir="1">+</button>
+          </div>
+        </div>
+        <div class="goal-input">
+          <div class="goal-emoji">🏃</div>
+          <div class="goal-info"><h4>Exercise</h4><small>minutes/day</small></div>
+          <div class="stepper">
+            <button class="step-btn" data-action="goal-step-live" data-goal="exercise" data-dir="-1">−</button>
+            <div class="goal-num">${setup.goals.exercise}m</div>
+            <button class="step-btn" data-action="goal-step-live" data-goal="exercise" data-dir="1">+</button>
+          </div>
+        </div>
+        <div class="goal-input">
+          <div class="goal-emoji">🥗</div>
+          <div class="goal-info"><h4>Healthy meals</h4><small>per day</small></div>
+          <div class="stepper">
+            <button class="step-btn" data-action="goal-step-live" data-goal="meals" data-dir="-1">−</button>
+            <div class="goal-num">${setup.goals.meals}</div>
+            <button class="step-btn" data-action="goal-step-live" data-goal="meals" data-dir="1">+</button>
+          </div>
+        </div>
+      ` : `
+        <div style="height: 14px;"></div>
+        <div class="card">
+          <div style="font-weight: 800; margin-bottom: 4px;">${setup.primaryName}'s goals</div>
+          <div class="small-text" style="text-align: left;">
+            😴 ${setup.goals.sleep}h sleep · 🏃 ${setup.goals.exercise}m exercise · 🥗 ${setup.goals.meals} healthy meals
+          </div>
+        </div>
+      `}
+      <div style="height: 14px;"></div>
+      <div class="card">
+        <div style="font-weight: 800; margin-bottom: 4px;">Share this app</div>
+        <div class="small-text" style="text-align: left;">Send this app's URL to your family. Everyone who opens it sees the same quest 💛</div>
+      </div>
+      <div style="height: 30px;"></div>
+    </div>
+  `;
+}
+
+function attachHandlers() {
+  document.querySelectorAll('[data-action]').forEach(el => el.addEventListener('click', handleAction));
+  const sSleep = document.getElementById('r-sleep');
+  if (sSleep) sSleep.addEventListener('input', e => {
+    state.draft.entry.sleep = parseFloat(e.target.value);
+    document.getElementById('val-sleep').textContent = `${state.draft.entry.sleep}h`;
+  });
+  const sEx = document.getElementById('r-ex');
+  if (sEx) sEx.addEventListener('input', e => {
+    state.draft.entry.exercise = parseInt(e.target.value, 10);
+    document.getElementById('val-ex').textContent = `${state.draft.entry.exercise}m`;
+  });
+}
+
+async function handleAction(e) {
+  const a = e.currentTarget.dataset.action;
+  const ds = e.currentTarget.dataset;
+
+  if (a === 'select-role') {
+    state.draft.role = ds.role;
+    state.screen = 'name-input';
+    render();
+  }
+  else if (a === 'back-to-role') { state.screen = 'role-select'; render(); }
+  else if (a === 'save-name') {
+    const name = (document.getElementById('name-input').value || '').trim();
+    if (!name) { showToast('Please enter your name', '🌟'); return; }
+    saveProfile({ role: state.draft.role, name });
+    await loadData();
+    if (state.profile.role === 'primary') {
+      state.screen = (state.data && state.data.setup) ? 'main' : 'setup';
+    } else {
+      state.screen = (state.data && state.data.setup) ? 'main' : 'waiting-for-setup';
+    }
+    render();
+  }
+  else if (a === 'goal-step') {
+    const g = state.draft.goals; const goal = ds.goal; const dir = parseInt(ds.dir, 10);
+    if (goal === 'sleep') g.sleep = Math.max(4, Math.min(12, g.sleep + dir * 0.5));
+    if (goal === 'exercise') g.exercise = Math.max(5, Math.min(120, g.exercise + dir * 5));
+    if (goal === 'meals') g.meals = Math.max(1, Math.min(6, g.meals + dir));
+    render();
+  }
+  else if (a === 'goal-step-live') {
+    const goal = ds.goal; const dir = parseInt(ds.dir, 10); const g = state.data.setup.goals;
+    if (goal === 'sleep') g.sleep = Math.max(4, Math.min(12, g.sleep + dir * 0.5));
+    if (goal === 'exercise') g.exercise = Math.max(5, Math.min(120, g.exercise + dir * 5));
+    if (goal === 'meals') g.meals = Math.max(1, Math.min(6, g.meals + dir));
+    await saveData();
+    render();
+  }
+  else if (a === 'finish-setup') {
+    state.data = {
+      setup: {
+        primaryName: state.profile.name,
+        goals: { ...state.draft.goals },
+        questName: 'Wellness Quest',
+        createdAt: new Date().toISOString(),
+      },
+      entries: {}, cheers: [],
+    };
+    await saveData();
+    sparkleBurst();
+    showToast('Quest started! ⚡');
+    state.screen = 'main'; state.draft = {};
+    render();
+  }
+  else if (a === 'reset-profile') {
+    clearProfile();
+    state.screen = 'role-select'; state.draft = {};
+    render();
+  }
+  else if (a === 'open-log') { state.draft.entry = null; state.screen = 'log'; render(); }
+  else if (a === 'back-to-main') { state.draft = {}; state.screen = 'main'; render(); }
+  else if (a === 'set-meals') {
+    state.draft.entry.meals = parseInt(ds.n, 10);
+    document.getElementById('val-meals').textContent = state.draft.entry.meals;
+    document.querySelectorAll('#meal-counter .meal-btn').forEach((b, i) => {
+      b.classList.toggle('active', i === state.draft.entry.meals);
+    });
+  }
+  else if (a === 'set-mood') {
+    state.draft.entry.mood = ds.mood;
+    document.querySelectorAll('#mood-row .mood-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.mood === ds.mood);
+    });
+  }
+  else if (a === 'save-log') {
+    const note = (document.getElementById('note').value || '').trim();
+    state.draft.entry.note = note;
+    state.draft.entry.loggedAt = new Date().toISOString();
+    await loadData();
+    if (!state.data.entries) state.data.entries = {};
+    state.data.entries[todayKey()] = { ...state.draft.entry };
+    await saveData();
+    const goals = state.data.setup.goals;
+    if (isDayComplete(state.data.entries[todayKey()], goals)) {
+      sparkleBurst();
+      showToast('Day complete! ⚡', '🎉');
+    } else {
+      showToast('Saved!', '💛');
+    }
+    state.draft = {}; state.screen = 'main';
+    render();
+  }
+  else if (a === 'open-cheer') { state.screen = 'cheer'; render(); }
+  else if (a === 'send-cheer') { await sendCheer(ds.msg); }
+  else if (a === 'send-custom-cheer') {
+    const txt = (document.getElementById('custom-cheer').value || '').trim();
+    if (!txt) { showToast('Write something first ⚡'); return; }
+    await sendCheer('⚡ ' + txt);
+  }
+  else if (a === 'mark-cheers-read') {
+    await loadData();
+    (state.data.cheers || []).forEach(c => c.read = true);
+    await saveData();
+    render();
+  }
+  else if (a === 'settings') { state.screen = 'settings'; render(); }
+}
+
+async function sendCheer(msg) {
+  await loadData();
+  if (!state.data.cheers) state.data.cheers = [];
+  state.data.cheers.push({
+    from: state.profile.name, message: msg,
+    at: new Date().toISOString(), read: false,
+  });
+  if (state.data.cheers.length > 50) state.data.cheers = state.data.cheers.slice(-50);
+  await saveData();
+  sparkleBurst();
+  showToast('Cheer sent! ⚡');
+  state.screen = 'main';
+  render();
+}
+
+async function init() {
+  if (!firebaseReady) { render(); return; }
+  loadProfile();
+  await loadData();
+  listenToData();
+
+  if (!state.profile) state.screen = 'role-select';
+  else if (!state.data || !state.data.setup) {
+    state.screen = state.profile.role === 'primary' ? 'setup' : 'waiting-for-setup';
+  } else state.screen = 'main';
+  render();
+}
+
+init();
+</script>
+</body>
+</html>
